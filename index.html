@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For my baby, 2027</title>
+<meta name="claude:search" content="An interactive Happy New Year 2027 love greeting. Catch hearts, pull reasons from a jar, scratch a secret, open a monthly flower garden, a love letter, flip cards, a heart of stars, love coupons, a wish she can send, sliding hearts, sky lanterns and letters for later, then answer a playful question. Pink, kawaii night-sky look.">
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Gaegu:wght@400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff0f6;--ink:#431540;--card:#ffffffb8;--pink:#c81e6a;--glow:#ffd0e4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#190b2e;--ink:#fff0f8;--card:#ffffff17;--pink:#ff82b9;--glow:#4a1a62;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#190b2e;--ink:#fff0f8;--card:#ffffff17;--pink:#ff82b9;--glow:#4a1a62;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 110%,var(--glow),transparent 65%),var(--bg);color:var(--ink);font:1.35rem/1.45 Gaegu,"Comic Sans MS",cursive;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+section{position:relative;display:none;min-height:92vh;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.5rem;max-width:34rem;margin:auto}
+section.on{display:flex;animation:in .8s}
+@keyframes in{from{opacity:0;transform:scale(.94)}}
+h1,h2{font-family:"Cherry Bomb One",cursive;font-weight:400;margin:0;color:var(--pink);line-height:1.15}
+h1{font-size:clamp(2.6rem,12vw,4.2rem)}h2{font-size:clamp(2rem,8vw,2.8rem)}
+p{margin:0}
+button,input{font:700 1.3rem Gaegu,cursive;border-radius:99px;border:2px solid var(--pink);padding:.6rem 1.5rem}
+button{background:var(--pink);color:var(--bg);cursor:pointer;transition:transform .2s}
+button:active{transform:scale(.92)}
+:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
+.ghost{background:var(--card);color:var(--ink)}
+#gift{font-size:5rem;background:none;border:0;animation:bob 1.4s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-14px) rotate(6deg)}}
+#garden{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;width:100%}
+#garden button{border-radius:45% 45% 30% 30%;background:var(--card);color:var(--ink);padding:.6rem 0;font-size:1.1rem}
+#garden span{display:block;font-size:2.2rem}
+#garden .lock{opacity:.5;border-style:dashed}
+#garden .seen{background:var(--glow)}
+#note{background:var(--card);border-radius:1.5rem;padding:1rem;min-height:6rem;width:100%;display:grid;place-items:center}
+#ask{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;justify-content:center;min-height:9rem}
+#no{position:relative}
+#end{justify-content:flex-end}
+input{background:var(--card);color:var(--ink);width:100%}
+.wish{position:fixed;left:50%;bottom:10%;pointer-events:none;animation:fly 4s ease-in forwards;width:80%;transform:translateX(-50%)}
+@keyframes fly{to{bottom:100%;opacity:0;font-size:.6rem}}
+:root{--lilac:#7b2fc9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lilac:#c9a2ff}}
+:root[data-theme="dark"]{--lilac:#c9a2ff}
+h1,h2{background:linear-gradient(90deg,var(--pink),var(--lilac),var(--pink));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200%}}
+section{padding-bottom:5rem}
+button{box-shadow:0 8px 20px -8px var(--pink)}
+body::after{content:"";position:fixed;top:calc(1rem + env(safe-area-inset-top,0px));right:1.4rem;width:2.6rem;height:2.6rem;border-radius:50%;box-shadow:-10px 7px 0 #ffd56b;pointer-events:none}
+.petal{position:fixed;top:-2rem;pointer-events:none;opacity:.7;animation:drop 9s linear forwards}
+@keyframes drop{to{transform:translate(3rem,110vh) rotate(360deg)}}
+#sky{position:relative;width:100%;height:18rem;overflow:hidden;border-radius:2rem;background:var(--card);border:2px dashed var(--pink)}
+.fall{position:absolute;top:-4rem;background:none;border:0;box-shadow:none;padding:.4rem;font-size:2.4rem;animation:fall 3.6s linear forwards}
+@keyframes fall{to{top:100%}}
+#jar,#bun{background:none;border:0;box-shadow:none}
+#jar{font-size:6rem}
+#reason,#ow{min-height:4.5rem}
+.play{position:relative;width:300px;max-width:100%;height:160px;display:grid;place-items:center;padding:1rem;border-radius:1.5rem;overflow:hidden;background:var(--card)}
+#scratch{position:absolute;inset:0;pointer-events:auto;touch-action:none;cursor:pointer}
+#bun{position:fixed;right:.2rem;bottom:0;padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));font-size:2.8rem}
+#say{position:fixed;right:.8rem;bottom:calc(4.4rem + env(safe-area-inset-bottom,0px));max-width:14rem;padding:.5rem 1rem;border-radius:1.2rem;background:var(--pink);color:var(--bg);z-index:2}
+#garden img{display:block;width:3.6rem;height:3.6rem;margin:auto}
+#env{position:relative;width:17rem;max-width:100%;height:11rem;border:0;background:#ff9cc6;overflow:hidden;font-size:3rem}
+#env::before{content:"";position:absolute;inset:0 0 35%;background:#ff6fae;clip-path:polygon(0 0,100% 0,50% 100%)}
+#env span{position:relative;top:.8rem}
+#paper{width:100%;white-space:pre-line;text-align:left;font:600 1.3rem/32px "Dancing Script",cursive;color:#4a1838;background:repeating-linear-gradient(#fffaf2 0 31px,#f6cfe0 31px 32px);padding:32px 1.4rem;border-radius:.8rem;box-shadow:0 20px 40px -18px #0007;animation:unfold 1.4s ease-out}
+@keyframes unfold{from{opacity:0;transform:translateY(3rem) scale(.8)}}
+#hold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#end{padding-top:42vh}
+*{-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{touch-action:manipulation}
+button{touch-action:manipulation;min-height:48px;-webkit-user-select:none;user-select:none}
+section{min-height:92svh}
+#end{padding-top:42svh}
+@media (max-width:480px){
+section{padding:1.2rem 1rem 5.5rem;gap:.8rem}
+section>button:not(#gift,#jar,#env){width:100%;max-width:20rem}
+#garden{gap:.5rem}
+#garden img{width:2.9rem;height:2.9rem}
+#garden button{padding:.4rem 0;font-size:1rem}
+#sky{height:50svh}
+body::after{width:2rem;height:2rem;right:1rem}
+}
+#flips{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:100%}
+.flip{min-height:8.5rem;padding:.6rem;border-radius:1.2rem;background:var(--card);color:var(--ink);font-size:1.15rem}
+.flip.on{background:var(--pink);color:var(--bg);animation:turn .5s}
+.flip span+span,.flip.on span{display:none}
+.flip.on span+span{display:inline}
+@keyframes turn{from{transform:rotateY(90deg)}}
+#sky2{width:100%;max-width:22rem}
+#sky2 g{cursor:pointer}
+#sky2 circle{fill:var(--pink)}
+#sky2 .done circle{fill:#ffb81f}
+#sky2 text{fill:var(--bg);font-size:2.6px;text-anchor:middle;dominant-baseline:central}
+#coupons{display:grid;gap:.6rem;width:100%}
+#coupons button{border-style:dashed}
+#card{width:100%;padding:1rem;border-radius:1.5rem;background:var(--card)}
+#wa{display:block;margin:.6rem 0;padding:.6rem;border-radius:99px;background:var(--pink);color:var(--bg);text-decoration:none}
+#gap{position:relative;width:100%;height:4.5rem;font-size:3rem}
+#gap span{position:absolute;top:0;left:calc(var(--v,0)*.39%)}
+#gap span+span{left:auto;right:calc(var(--v,0)*.39%)}
+input[type=range]{padding:0;border:0;background:none;height:48px;accent-color:var(--pink)}
+#lant{position:relative;width:100%;height:40svh;overflow:hidden;border-radius:2rem;background:var(--card)}
+.lan{position:absolute;bottom:-5rem;font-size:3.4rem;filter:drop-shadow(0 0 12px #ffb347);animation:rise 6s linear forwards}
+@keyframes rise{to{bottom:110%}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<section class="on">
+<h2>Something for you, baby</h2>
+<button id="gift" aria-label="Open your gift">💌</button>
+<p>tap the letter to open it</p>
+</section>
+
+<section>
+<h1>Happy New Year, Chinnuuuu 💗</h1>
+<p id="type" style="min-height:11rem"></p>
+<p>Tap anywhere in the sky 🎆</p>
+<button data-go="5">Come play with me</button>
+</section>
+
+<section>
+<h2 id="gh">Your year in flowers</h2>
+<p>A new flower opens every month. Come back and pick it.</p>
+<div id="garden"></div>
+<div id="note" aria-live="polite">Tap January, it’s ready for you 🌷</div>
+<button data-go="9">Read my letter 💌</button>
+</section>
+
+<section>
+<h2>Will you be mine for all of 2027?</h2>
+<div id="ask"><button id="yes">Yes 💗</button><button id="no" class="ghost">No</button></div>
+</section>
+
+<section id="end">
+<h1>Yay! I love you</h1>
+<p>Make a wish for us, then send it to me so I can keep it.</p>
+<input id="wish" placeholder="type your wish" aria-label="Your wish">
+<button id="send">Send it to the stars</button>
+<div id="card" hidden><p id="mine"></p><a id="wa" target="_blank" rel="noopener">Send it to me on WhatsApp</a><button id="copy" class="ghost">Copy my wish</button><p>or screenshot this and send it to me</p></div>
+<button data-go="8">Letters for later 💌</button>
+<button class="ghost" data-go="9">Read my letter again</button>
+<p>Made with all my love, only for you.</p>
+<button class="ghost" data-go="2">Back to your garden</button>
+</section>
+
+<section>
+<h2>Catch my hearts</h2>
+<p id="count">Catch 10 to unlock the next surprise</p>
+<div id="sky"></div>
+<button id="next" data-go="6" hidden>Open the next surprise</button>
+</section>
+
+<section>
+<h2>A jar of reasons</h2>
+<button id="jar" aria-label="Pull a reason from the jar">🫙</button>
+<p id="reason" aria-live="polite">Tap the jar to pull out why I love you</p>
+<button data-go="7">One more secret</button>
+</section>
+
+<section>
+<h2>Scratch to reveal</h2>
+<div class="play"><p>the secret is and always will be youuu my babyyy you are my favourite part of every little thinggg and my happiest secret everrr ❤️</p><canvas id="scratch" width="300" height="160"></canvas></div>
+<button data-go="10">See what you are to me</button>
+</section>
+
+<section>
+<h2>Open when…</h2>
+<button class="ghost ow">you miss me</button>
+<button class="ghost ow">you feel sad</button>
+<button class="ghost ow">you can’t sleep</button>
+<button class="ghost ow">you’re mad at me</button>
+<p id="ow" aria-live="polite">Keep these for whenever you need them</p>
+<button data-go="2">Back to your garden</button>
+</section>
+
+<section>
+<h2>My letter to you</h2>
+<button id="env" aria-label="Open my letter"><span>💗</span></button>
+<p id="paper" hidden></p>
+<p id="meter" class="after" hidden>How much do I love you?</p>
+<button id="hold" class="after" hidden>Press and hold to find out</button>
+<button class="ghost after" data-go="3" hidden>One last question</button>
+</section>
+
+<section>
+<h2>What you are to me</h2>
+<p>Tap each card</p>
+<div id="flips"></div>
+<button data-go="11">Show me the stars</button>
+</section>
+
+<section>
+<h2>Connect our stars</h2>
+<p id="starmsg">Tap star 1, then 2, and keep going</p>
+<svg id="sky2" viewBox="-18 -15 36 36"></svg>
+<button data-go="12">Open your coupons</button>
+</section>
+
+<section>
+<h2>Love coupons</h2>
+<p>Tap one to use it. They never expire.</p>
+<div id="coupons"></div>
+<button data-go="13">Come closer to me</button>
+</section>
+
+<section>
+<h2>Bring us closer</h2>
+<div id="gap"><span>💗</span><span>💖</span></div>
+<input id="near" type="range" min="0" max="100" value="0" aria-label="Slide to bring our hearts together">
+<p id="met" aria-live="polite">Slide until our hearts touch</p>
+<button class="ghost" id="ways">Tap for I love you, another way</button>
+<button data-go="14">Release our lanterns</button>
+</section>
+
+<section>
+<h2>Lanterns for us</h2>
+<div id="lant"></div>
+<p id="hope" aria-live="polite">Each one carries something I hope for us</p>
+<button id="release">Release a lantern</button>
+<button class="ghost" data-go="2">Walk into your garden</button>
+</section>
+
+<div id="say" role="status" hidden></div>
+<button id="bun" aria-label="Tap the bunny">🐰</button>
+
+<script>
+const NAME="Baby";
+const NOTES=[
+"I’ll start this year the way I want to end it: choosing you.",
+"One date where you pick everything and I just say yes.",
+"I’ll listen to your long stories, with every side detail.",
+"One silly photo together. No retakes allowed.",
+"On your cranky days, I’ll be your calm.",
+"I’ll send you the first rain of the season.",
+"One long call where you get all of my attention.",
+"I’ll remind you how far you’ve come.",
+"A note for you on real paper, just because.",
+"When things get hard, I’ll be your loudest cheerleader.",
+"Let’s make a playlist that sounds like us.",
+"We’ll count every good thing this year gave us. You’re first on my list."];
+const MONTHS="January February March April May June July August September October November December".split(" ");
+const FL=["🌷","🌸","💐","🌼","🌻","🌺","🪷","🌹","🏵️","🌸","🌷","🌹"];
+const $=s=>document.querySelector(s),all=[...document.querySelectorAll("section")];
+document.querySelectorAll(".name").forEach(e=>e.textContent=NAME);
+let page=0,ac;
+addEventListener("click",()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}},true);
+function chime(f){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.9);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.9)}catch(e){}}
+function go(i){all[page].classList.remove("on");page=i;all[i].classList.add("on");scrollTo(0,0)}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go));
+
+const cv=$("#c"),x=cv.getContext("2d"),COL=["#ff4f9a","#b66bff","#ff9f45","#3fb0ff","#f5b700"];
+let W,H,blooms=[],dust=[],t=0;
+function size(){W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+size();onresize=size;
+const stars=Array.from({length:60},()=>[Math.random(),Math.random(),Math.random()*6]);
+const pick=()=>COL[Math.random()*COL.length|0];
+const PAL=[["#ffd6e8","#ff4f9a"],["#eadbff","#9b5cff"],["#ffe3cc","#ff7a63"],["#fff3c4","#ffab1f"],["#ffffff","#ff7fbb"]];
+function flower(c,r,k,n){
+[1,.7,.44].forEach((s,j)=>{const L=r*s,w=L*.55,g=c.createRadialGradient(0,0,0,0,0,L||1);g.addColorStop(0,PAL[k][1]);g.addColorStop(1,PAL[k][0]);c.fillStyle=g;c.strokeStyle="#ffffffaa";c.lineWidth=1;
+for(let i=0;i<n;i++){c.save();c.rotate((i+j*.5)*6.283/n);c.beginPath();c.moveTo(0,0);c.bezierCurveTo(w*.9,L*.25,w,L*.9,w*.3,L);c.lineTo(0,L*.86);c.lineTo(-w*.3,L);c.bezierCurveTo(-w,L*.9,-w*.9,L*.25,0,0);c.fill();c.stroke();c.restore()}});
+c.strokeStyle=c.fillStyle="#ffc93c";for(let i=0;i<9;i++){const a=i*.698,q=r*(.2+.06*(i%2)),u=Math.cos(a)*q,v=Math.sin(a)*q;c.beginPath();c.moveTo(0,0);c.lineTo(u,v);c.stroke();c.beginPath();c.arc(u,v,r*.04,0,7);c.fill()}}
+function bloom(px,py){blooms.push({px,py,age:0,k:Math.random()*5|0,n:5+(Math.random()*2|0),r:40+Math.random()*40,spin:Math.random()*6});chime([523,587,659,784,880][Math.random()*5|0])}
+function line(pts,col,a){x.globalAlpha=a;x.strokeStyle=x.fillStyle=col;x.lineWidth=1;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();x.stroke();pts.forEach(p=>{x.beginPath();x.arc(...p,1.8,0,7);x.fill()})}
+function frame(){
+t+=.016;x.clearRect(0,0,W,H);
+stars.forEach(s=>{x.globalAlpha=.25+.25*Math.sin(t*2+s[2]);x.fillStyle="#b66bff";x.fillRect(s[0]*W,s[1]*H,2.5,2.5)});
+blooms=blooms.filter(b=>(b.age+=.009)<1);
+blooms.forEach(b=>{const g=1-Math.pow(1-Math.min(b.age*2.2,1),3);x.save();x.translate(b.px,b.py+b.age*b.age*40);x.rotate(b.spin+b.age*1.2);x.globalAlpha=Math.min(.95,(1-b.age)*1.8);flower(x,b.r*g,b.k,b.n);
+for(let i=0;i<b.n;i++){const a=(i+.5)*6.283/b.n,q=b.r*g*1.3;x.fillStyle=PAL[b.k][1];x.beginPath();x.arc(Math.cos(a)*q,Math.sin(a)*q,2.2,0,7);x.fill()}x.restore()});
+if(page==4){const s=Math.min(W/44,H/105)*(1+.06*Math.pow(Math.sin(t*3),8));
+[1,.75,.5].forEach((k,j)=>line(Array.from({length:70},(_,i)=>{const u=i/70*6.283;return[W/2+16*Math.sin(u)**3*s*k,H*.22-(13*Math.cos(u)-5*Math.cos(2*u)-2*Math.cos(3*u)-Math.cos(4*u))*s*k]}),COL[j],.9))}
+dust=dust.filter(d=>(d.a-=.025)>0);
+dust.forEach(d=>{x.globalAlpha=d.a;x.fillStyle=d.col;x.beginPath();x.arc(d.x,d.y+=.8,3*d.a,0,7);x.fill()});
+requestAnimationFrame(frame)}
+frame();
+const burst=n=>{for(let i=0;i<n;i++)setTimeout(()=>bloom(W*(.15+Math.random()*.7),H*(.1+Math.random()*.6)),i*260)};
+addEventListener("pointerdown",e=>{if(page&&!e.target.closest("button,input,#note,.play"))bloom(e.clientX,e.clientY)});
+addEventListener("pointermove",e=>dust.push({x:e.clientX,y:e.clientY,a:1,col:pick()}));
+setInterval(()=>{if((page==1||page==4)&&!document.hidden&&!matchMedia("(prefers-reduced-motion:reduce)").matches)burst(1)},1600);
+
+const MSG="Bangarammm im soo happyy to enter into this new year withh youuu ourr secondd neww yearr it iss and im soo happyy alreadyyy because you're with me and i reallyy hopee we'll be like this foreverrr and continue to love eachh other endlesslyyyyy";
+$("#gift").onclick=()=>{go(1);burst(6);const c=[...MSG];let i=0;const id=setInterval(()=>{$("#type").textContent+=c[i++];if(i>=c.length)clearInterval(id)},45)};
+
+let seen=[],preview=false,taps=0;
+try{seen=JSON.parse(localStorage.getItem("seen"))||[]}catch(e){}
+const now=new Date();
+const isOpen=i=>preview||i==0||now.getFullYear()>2027||(now.getFullYear()==2027&&now.getMonth()>=i);
+function draw(){const g=$("#garden");g.innerHTML="";MONTHS.forEach((m,i)=>{const b=document.createElement("button"),o=isOpen(i);b.className=o?(seen.includes(i)?"seen":""):"lock";b.innerHTML=(o?'<img alt="" src="'+icon(i)+'">':"<span>🌱</span>")+m;
+b.onclick=()=>{if(!o){$("#note").textContent="Shh, this one is still growing. It opens in "+m+" 🌱";return}
+$("#note").textContent=NOTES[i];if(!seen.includes(i))seen.push(i);try{localStorage.setItem("seen",JSON.stringify(seen))}catch(e){}
+const r=b.getBoundingClientRect();bloom(r.x+r.width/2,r.y+r.height/2);draw();$("#note").scrollIntoView({block:"nearest",behavior:"smooth"})};g.append(b)})}
+draw();
+$("#gh").onclick=()=>{if(++taps==5){preview=true;draw()}};
+
+const NO=["are you sure?","think again 🥺","nice try","not this one","you can’t catch me","ayee entiii nanaaa","be a good girll and press yes 😝"];
+let n=0;
+function dodge(){const b=$("#no");b.textContent=NO[Math.min(n++,NO.length-1)];b.style.left=(Math.random()*120-60)+"px";b.style.top=(Math.random()*100-50)+"px";$("#yes").style.fontSize=Math.min(1.3+n*.25,3)+"rem";chime(300)}
+$("#no").onclick=dodge;
+$("#no").onpointerenter=e=>{if(e.pointerType=="mouse")dodge()};
+$("#yes").onclick=()=>{go(4);burst(10)};
+$("#send").onclick=()=>{const v=$("#wish").value.trim();if(!v)return $("#wish").focus();const p=document.createElement("p");p.className="wish";p.textContent="✨ "+v+" ✨";document.body.append(p);setTimeout(()=>p.remove(),4000);$("#wish").value="";burst(5);$("#mine").textContent="“"+v+"”";$("#wa").href="https://wa.me/?text="+encodeURIComponent("My New Year wish for us: "+v+" 💗");$("#copy").textContent="Copy my wish";$("#card").hidden=false;$("#card").scrollIntoView({block:"nearest",behavior:"smooth"})};
+let got=0;
+setInterval(()=>{if(page!=5||got>=10||document.hidden)return;const h=document.createElement("button");h.className="fall";h.textContent=["💗","💖","💕"][Math.random()*3|0];h.setAttribute("aria-label","Catch this heart");h.style.left=Math.random()*80+"%";
+h.onpointerdown=h.onclick=()=>{if(h.done)return;h.done=1;got++;const r=h.getBoundingClientRect();bloom(r.x+r.width/2,r.y+r.height/2);h.remove();$("#count").textContent=got<10?got+" of 10 caught":"You caught all my love 💞";if(got>=10){$("#sky").innerHTML="";$("#next").hidden=false;burst(6)}};
+h.onanimationend=()=>h.remove();$("#sky").append(h)},550);
+
+const REASONS=["You make me feel loved.","and you're smillee idkk it just have this magicc in it which makes me so happyyyy ","the way you care about me","That cute face when you pretend to be angry.","You make me want to be better.","Talking to you feels like home.","Simply because you’re you.","I love you forever bangaram"];
+let ri=0;
+$("#jar").onclick=()=>{$("#reason").textContent=REASONS[ri++%REASONS.length];burst(1)};
+
+const sc=$("#scratch"),sx=sc.getContext("2d"),gr=sx.createLinearGradient(0,0,300,160);
+gr.addColorStop(0,"#ff82b9");gr.addColorStop(1,"#a874ff");sx.fillStyle=gr;sx.fillRect(0,0,300,160);sx.fillStyle="#fff";sx.font="700 26px Gaegu,cursive";sx.textAlign="center";sx.fillText("scratch me 💗",150,88);sx.globalCompositeOperation="destination-out";
+sc.onpointermove=sc.onpointerdown=e=>{if(!e.buttons)return;sx.beginPath();sx.arc(e.offsetX*300/sc.clientWidth,e.offsetY*160/sc.clientHeight,24,0,7);sx.fill()};
+
+const OW=["Close your eyes. I’m probably missing you too. Call me.","It’s okay to not be okay. Tell me, and I’ll stay.","Rest your eyes, cutie. Imagine me saying goodnight.","You’re still my favourite. Can we talk it out?"];
+document.querySelectorAll(".ow").forEach((b,i)=>b.onclick=()=>{$("#ow").textContent=OW[i];chime(523+i*80)});
+
+const CUTE=["boop! you’re adorable","sending you a tiny hug🫂","psst… someone adores you","drink some water, cutie","your smile is my favourite"];
+let ci=0,hide;
+$("#bun").onclick=()=>{const s=$("#say");s.textContent=CUTE[ci++%CUTE.length];s.hidden=false;chime(880);clearTimeout(hide);hide=setTimeout(()=>s.hidden=true,2500)};
+
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(document.hidden)return;const p=document.createElement("span");p.className="petal";p.textContent=["🌸","💗","✨"][Math.random()*3|0];p.style.left=Math.random()*95+"%";p.onanimationend=()=>p.remove();document.body.append(p)},900);
+function icon(i){const k=document.createElement("canvas");k.width=k.height=120;const c=k.getContext("2d");c.translate(60,60);c.rotate(i);flower(c,56,i%5,5+i%3);return k.toDataURL()}
+
+const LETTER="Happyyy New Yearrr my bangarammmm ❤️\n\nEvery flower here, every little detail, is a tiny reminder of how much happiness one person can bring into another's life. And that person for me is youuu. I don't know how you do it, but you make even the smallest parts of my life worth remembering. Somehow, you've made so many ordinary moments feel like little memories I wish I could keep forever.\n\nIt's our second New Year together, my loveee, and I still get that same little happiness knowing I get to begin another year with youuu. I don't need this year to be perfect. I just want it to be ours, filled with moments, endless talks, unexpected laughs and memories that we'll look back at someday and smile about.\n\nAnd if you ever wonder what my favourite part of 2027 is going to be, it's getting to love you through it all, watching us grow together and finding a thousand new reasons to be grateful that it's you and me.\n\nHere's to you, me and all the little forever moments waiting for us.\n\nI love youuu so so much, my babyyyy.\n\nYours always,\nRohan";;
+$("#env").onclick=()=>{$("#env").hidden=true;$("#paper").textContent=LETTER;$("#paper").hidden=false;document.querySelectorAll(".after").forEach(el=>el.hidden=false);burst(7)};
+let love=0,timer=0;
+const halt=()=>{clearInterval(timer);timer=0};
+$("#hold").onpointerdown=()=>{if(timer)return;timer=setInterval(()=>{love+=7;if(love<300)$("#meter").textContent="I love you "+love+"%";else{$("#meter").textContent="∞ The meter gave up. It’s too much love 💗";halt();burst(8)}},80)};
+$("#hold").oncontextmenu=e=>e.preventDefault();
+addEventListener("pointerup",halt);addEventListener("pointercancel",halt);
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#mine").textContent);$("#copy").textContent="Copied 💗"}catch(e){$("#copy").textContent="Screenshot it instead 📸"}};
+
+[["🏠","My home","With you I can just be myself."],["☀️","My sunshine","One message from you fixes my day."],["🕊️","My peace","The noise goes quiet with you."],["🤝","My best friend","You’re who I want to tell first."],["🍀","My luck","Out of everyone, I got you."],["🌙","My dream","Every plan I make has you in it."]].forEach(([e,h,l])=>{const b=document.createElement("button");b.className="flip";b.innerHTML="<span>"+e+"<br>"+h+"</span><span>"+l+"</span>";b.onclick=()=>{b.classList.toggle("on");chime(660)};$("#flips").append(b)});
+
+const svg=$("#sky2"),P=Array.from({length:10},(_,i)=>{const u=i*.6283;return[16*Math.sin(u)**3,-(13*Math.cos(u)-5*Math.cos(2*u)-2*Math.cos(3*u)-Math.cos(4*u))]});
+svg.innerHTML='<polyline fill="none" stroke="#ff6fae" stroke-width=".5"/>'+P.map(([a,b],i)=>'<g data-i="'+i+'"><circle cx="'+a+'" cy="'+b+'" r="2.4"/><text x="'+a+'" y="'+b+'">'+(i+1)+'</text></g>').join("");
+let step=0;
+svg.onclick=e=>{const g=e.target.closest("g");if(!g||+g.dataset.i!==step)return;g.classList.add("done");step++;chime(400+step*50);const l=P.slice(0,step);if(step==10){l.push(P[0]);$("#starmsg").textContent="That’s my sky with you in it, full of love 💗";burst(8)}svg.querySelector("polyline").setAttribute("points",l.join(" "))};
+
+["One very tight hug ","infiniteee kisessss","A long late night call 📞","A date day where you choose","My full attention for you"].forEach(c=>{const b=document.createElement("button");b.className="ghost";b.textContent=c;b.onclick=()=>{b.textContent="💌 Screenshot and send me: "+c;burst(2)};$("#coupons").append(b)});
+let met=false,wi=0,hn=0;
+$("#near").oninput=e=>{const v=+e.target.value;$("#gap").style.setProperty("--v",v);if(v==100&&!met){$("#met").textContent="However far you are, my heart finds yours 💞";burst(8)}met=v==100};
+const WAYS=["నువ్వంటే నాకు ప్రాణం","तुमसे बहुत प्यार है","Je t’aime","Te quiero","사랑해","大好き","I love you. Always."];
+$("#ways").onclick=e=>{e.target.textContent=WAYS[wi++%WAYS.length];burst(1)};
+const HOPES=["More mornings that start with you.","Longer hugs and fewer goodbyes.","A hundred more laughs together.","All your dreams coming true.","Us, still choosing each other."];
+$("#release").onclick=()=>{const s=document.createElement("span");s.className="lan";s.textContent="🏮";s.style.left=8+Math.random()*70+"%";s.onanimationend=()=>s.remove();$("#lant").append(s);$("#hope").textContent=HOPES[hn++%HOPES.length];chime(500+hn%6*60)};
+</script>
+</body>
+</html>
